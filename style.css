@@ -1,0 +1,406 @@
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --bg:            #FAF7F1;
+  --surface:       #FFFFFF;
+  --ink:           #1C2430;
+  --muted:         #6E7686;
+  --line:          #E5DECF;
+
+  --navy:          #1B3358;
+  --navy-dark:     #122340;
+  --amber:         #C68A3D;
+  --amber-soft:    #F3E3C7;
+
+  --success:       #2E7D5D;
+  --success-bg:    #E7F3EC;
+  --success-line:  #BBDFCB;
+
+  --error:         #C1483B;
+  --error-bg:      #FBEAE6;
+  --error-line:    #EFC3BB;
+
+  --font-display:  'Fraunces', serif;
+  --font-body:     'Inter', system-ui, sans-serif;
+  --font-mono:     'IBM Plex Mono', monospace;
+
+  --radius:        14px;
+  --radius-sm:     9px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dots .dot.is-active {
+  background: var(--navy);
+  transform: scale(1.2);
+}
+
+.dots .dot.is-done {
+  background: var(--amber);
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 34px 30px;
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.04);
+  flex: 1;
+}
+
+@media (max-width: 560px) {
+  .card { padding: 26px 18px; }
+}
+
+.q-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.q-headline {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 6px;
+  color: var(--navy-dark);
+}
+
+.q-headline::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 2px;
+  background: var(--amber);
+  margin-top: 14px;
+}
+
+.q-hint {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 16px 0 26px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   TRAY (unplaced items)
+   ============================================================ */
+.tray-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 50px;
+  padding: 14px;
+  margin-bottom: 28px;
+  background: var(--bg);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tray.is-dragover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.tray-empty {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  padding: 4px 2px;
+}
+
+/* ============================================================
+   CHIPS
+   ============================================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy-dark);
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.chip:hover {
+  box-shadow: 0 2px 6px rgba(27, 51, 88, 0.14);
+  transform: translateY(-1px);
+}
+
+.chip:active { cursor: grabbing; }
+
+.chip .chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex: none;
+}
+
+.chip.is-selected {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.chip.is-selected .chip-dot { background: #fff; }
+
+.chip.is-dragging {
+  opacity: 0.35;
+}
+
+.chip.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-line);
+  color: var(--success);
+  cursor: default;
+}
+
+.chip.is-correct .chip-dot { background: var(--success); }
+
+.chip.is-wrong {
+  background: var(--error-bg);
+  border-color: var(--error-line);
+  color: var(--error);
+  cursor: default;
+}
+
+.chip.is-wrong .chip-dot { background: var(--error); }
+
+.chip.is-locked { cursor: default; }
+
+/* ============================================================
+   CATEGORY BUCKETS
+   ============================================================ */
+.buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.bucket {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 14px;
+  min-height: 96px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.bucket.is-dragover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.bucket.is-clickable { cursor: pointer; }
+
+.bucket-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  font-weight: 500;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1.5px solid var(--amber-soft);
+}
+
+.bucket-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+}
+
+/* ============================================================
+   ACTIONS / RESULTS
+   ============================================================ */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 10px rgba(27, 51, 88, 0.25);
+}
+
+.btn-primary:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+
+.btn-ghost:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.score-pill {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.score-pill.is-good {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-line);
+}
+
+.score-pill.is-mixed {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-line);
+}
+
+/* ============================================================
+   RESULTS SCREEN (final, multi-question summary)
+   ============================================================ */
+.results {
+  text-align: center;
+  padding: 18px 0 8px;
+}
+
+.results .results-figure {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 500;
+  color: var(--navy-dark);
+  line-height: 1;
+  margin: 6px 0 4px;
+}
+
+.results .results-figure span {
+  font-size: 26px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.results .results-note {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 380px;
+  margin: 6px auto 26px;
+  line-height: 1.6;
+}
+
+.results .actions { justify-content: center; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.foot {
+  text-align: center;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
